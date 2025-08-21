@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: message-receiver-deployment
+  labels:
+    app: k8s-message-receiver
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: message-receiver-app
+  template:
+    metadata:
+      labels:
+        app: message-receiver-app
+    spec:
+      containers:
+        - name: message-receiver-container
+          image: message-receiver
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8081
+              protocol: TCP
+#      restartPolicy: Always
+          env:
+            - name: SERVER_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: message-receiver-config
+                  key: server.port
+#          envFrom:
+#            - configMapRef:
+#                name: message-receiver-config
+#          livenessProbe:
+#            tcpSocket:
+#              port: 8081
+#            initialDelaySeconds: 30
+#            periodSeconds: 5
+#          readinessProbe:
+#            tcpSocket:
+#              port: 8081
+#            initialDelaySeconds: 15
+#            periodSeconds: 10

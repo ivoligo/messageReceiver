@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: message-receiver-config
+data:
+#  logging.level.com.ivoligo: "DEBUG"
+  server.port: "8081"
